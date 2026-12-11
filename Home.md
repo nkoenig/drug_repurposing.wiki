@@ -16,6 +16,7 @@ There are two programs:
 | Get the programs onto your computer | [[Installing]] |
 | Run a case for the first time | [[Your first run]] |
 | Understand what a result means | [[Reading the results]] |
+| See how the tool reaches an answer, with diagrams | [[How it works]] |
 | Describe a new case | [[Case files]] |
 | Give a run your own data | [[Data files]] |
 | See what papers say about a gene | [[Literature survey]] |

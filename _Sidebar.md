@@ -4,6 +4,7 @@
 - [[Installing]]
 - [[Your first run]]
 - [[Reading the results]]
+- [[How it works]]
 - [[Literature survey]]
 - [[Command line]]
 
