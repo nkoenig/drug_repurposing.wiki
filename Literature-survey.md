@@ -68,12 +68,22 @@ dr literature show cdkl5 33888873                                  # show a pape
 dr literature compounds cdkl5                                      # everything named, by compound
 ```
 
-Inside a run:
+Inside a run, reading the literature is **on by default**:
 
 ```
-dr --survey --survey-fetch 5 --survey-min-papers 2 --reader claude-code:<model> layer3 run my_case.yaml
+dr layer3 run my_case.yaml                                         # reads papers
+dr --literature-fetch 5 --literature-min-papers 2 layer3 run my_case.yaml
+dr --no-literature layer3 run my_case.yaml                         # does not
 ```
 
 ## What it costs
 
-Reading uses your own signed-in model account. Each piece of each paper is one question. A paper commonly has ten or more pieces, so 20 papers can mean several hundred questions and a long run. Pieces already read are remembered and not asked again.
+Each piece of each paper is one question. A paper commonly has ten or more
+pieces, so 20 papers can mean several hundred questions and a long run. Pieces
+already read are remembered and not asked again.
+
+By default the questions go to an open model running **on your own computer**,
+so they cost nothing and need no account; the first run downloads the model
+once, about 17 GB. With `--reader` you can send them to your own signed-in
+Claude Code or Codex account instead, which is faster on a machine with no
+graphics card and is billed to that account.

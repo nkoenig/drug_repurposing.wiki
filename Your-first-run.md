@@ -73,7 +73,7 @@ When the run finishes, the results open. [[Reading the results]] explains every 
 
 For a new case, expect **no drug reported**, with a clear statement of why. That is the most common and the correct outcome: the tool needs four separate pieces of evidence before it reports a drug, and for most rare diseases the public data does not hold all four.
 
-For the two built-in cases run with the hand-entered measurements, you should see one drug reported for each. Run the same case as a **blind test** and you should see none. The gap between those two runs is the hand-entered measurement, and the tool says so.
+**That includes the two built-in cases.** They used to report one drug each, but only because the team's own hand-entered measurement was sitting inside the program. No run reads those any more, so both cases now report no drug and say what is missing. The honest reading of that change: the one drug each was never something the tool had found.
 
 ## 4. Afterwards
 

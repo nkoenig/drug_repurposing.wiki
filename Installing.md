@@ -55,10 +55,21 @@ The tool runs without any of these. Each switches on one feature, and a run alwa
 
 | Extra | What it switches on | How to get it |
 |---|---|---|
-| **Claude Code**, signed in | A model reading papers: the literature survey, and the **Papers** and **Models** screens | Install Claude Code, then sign in from the console's **Models** screen. The Codex CLI also works |
-| **poppler-utils** (`pdftotext`, `pdftoppm`) | Reading PDF copies of papers and their figures | `sudo apt install poppler-utils` on Debian or Ubuntu |
-| **Foldseek** | Comparing protein structures, one of the seven ways related genes are scored | <https://github.com/steineggerlab/foldseek> |
-| **Data files** | Several scoring inputs and the approval check outside the US | See [[Data files]] |
+| **poppler-utils** (`pdftoppm`) | Reading a **figure** out of a PDF copy of a paper. A PDF's text needs nothing installed | `sudo apt install poppler-utils` on Debian or Ubuntu |
+| **Claude Code**, signed in | Lets a model other than the built-in one read papers, and switches on the **Models** screen. Reading papers works without it | Install Claude Code, then sign in from the console's **Models** screen. The Codex CLI also works |
+| **Data files** | A few scoring inputs. The EU approval check and the two L1000 reference files need nothing: they are downloaded or built in | See [[Data files]] |
+
+**Reading papers needs no account and no install.** The program reads with an
+open model that runs on your own computer. The first time it does, it downloads
+the model once — about 17 GB — and checks it against a fingerprint built into
+the program. A graphics card makes it much faster but is not required.
+
+**Nothing needs Foldseek any more.** Comparing protein shapes is built into the
+program and always runs.
+
+**Nothing needs `pdftotext`.** Reading a PDF's text is built in too, so a
+machine without poppler-utils still reads papers; only figure images need
+`pdftoppm`.
 
 ## Building from source
 

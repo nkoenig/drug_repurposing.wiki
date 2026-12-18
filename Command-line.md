@@ -17,7 +17,18 @@ So run it from one consistent folder (your workspace is a good choice), or pass 
 dr layer3 run my_case.yaml
 ```
 
-This runs all three stages and prints two lists: drugs **emitted** (all four pieces of evidence) and drugs **withheld** (each with what is missing). To stop earlier:
+This runs all three stages and sorts **every** record it considered into one of four lists, each record labelled with how far to trust it:
+
+| List | What it means | What to do with it |
+|---|---|---|
+| **reachable** | The evidence is there, and the drug's peak blood level reaches the amount that worked | A candidate for further validation |
+| **delivery gap** | The evidence is there and the dose does not reach | Dose, formulation, or another drug on the same pathway |
+| **unresolved** | Something is missing, and the record names the measurement that would settle it | Get that measurement |
+| **rejected** | Ruled out — not an approved drug, a failed safety check, or a measurement pointing the wrong way | Nothing, unless new data appears |
+
+Nothing is hidden from these lists. A record that is not an approved drug, or whose safety check failed, appears with that said on it rather than being dropped. The older **emitted** and **withheld** lists are still printed underneath and are what the benchmark and the recorded history read.
+
+To stop earlier:
 
 ```
 dr layer1 run my_case.yaml     # only: which related genes qualify, and how they rank
@@ -28,26 +39,46 @@ dr layer2 run my_case.yaml     # also: which compounds act on them
 
 These go **before** the command and work with any command.
 
+Most of what used to need switching on is now on by default. The options that
+turn something **off** are named `--no-…`, and a run always prints on its error
+stream which of them applied.
+
 | Option | What it does |
 |---|---|
 | `--source <id>` | Use a file from your data library. See [[Data files]] |
-| `--structures <folder>` | Score how alike proteins' shapes are. Needs Foldseek |
-| `--redundancy <file>` | Use a paralog screen table |
-| `--ema <file>` | Check EU approvals as well as US |
-| `--no-curated` | A blind test: hide the team's hand-entered measurements |
+| `--screens <file>` | Use a file of direct compound-on-gene measurements |
+| `--redundancy <file>` | Use your own paralog screen table instead of the built-in one |
+| `--ema <file>` | Use a saved EU medicines report instead of downloading one |
 | `--store <file>` | Record this run so it can be searched later |
-| `--survey` (with `--reader`, `--survey-fetch`, `--survey-min-papers`) | Survey the literature inside the run. See [[Literature survey]] |
+| `--reader <name>` | Read papers with another model instead of the built-in one |
+| `--transfer-threshold <n>` | Allow tumour-line evidence for tissue context, above this weight |
 | `--cache <folder>` | Keep saved answers somewhere else |
 | `--format json` or `--format csv` | Machine-readable output instead of a table |
 
-A result you plan to quote should be run with `--structures` and a paralog screen. Without them two of the seven scores for related genes go unscored, and every score is a wider range than it needs to be.
+| Turning something off | What you lose |
+|---|---|
+| `--no-literature` | Papers are not read at all, so no drug can get an amount from one |
+| `--no-exposure` | No blood level is looked up, so no record can be **reachable** |
+| `--no-ema` | EU approvals are not checked, so a drug approved only outside the US stays unresolved |
+| `--no-redundancy` | One of the seven scores for related genes goes unscored, and every score is a wider range |
+
+Comparing protein shapes is built in and always runs — there is no option for
+it and nothing to install. It can still go unscored for a protein that has no
+predicted structure to download: RYR1 is one, and the run says so rather than
+scoring it as a poor match.
+
+**Every run is a blind test now.** The team's own hand-entered measurements —
+the screen row and the two paper readings this project typed in by hand — are
+shipped as a record of what it measured and **no run reads them**. There is no
+option to include them. A run says so on its error stream. If you have a
+measurement you want a run to use, put it in a file and name it with
+`--screens`, or add it to your data library.
 
 Example:
 
 ```
-dr --structures data/structures \
-   --redundancy data/benchmark/flister2024/h1299_paralog_gi.tsv \
-   --ema data/ema/ema_medicines.xlsx \
+dr --redundancy data/benchmark/flister2024/h1299_paralog_gi.tsv \
+   --store evidence.sqlite \
    layer3 run my_case.yaml
 ```
 

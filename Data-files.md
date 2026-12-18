@@ -33,10 +33,9 @@ Once added, a file can be chosen at the wizard's Evidence step, or given to a co
 
 | File | What it adds to a run | Where it comes from |
 |---|---|---|
-| **Paralog screen** | One of the seven scores for related genes: whether lab screens show the two genes covering for each other | A published double-knockout screen (Flister 2024, or Dede 2020), as a table |
-| **Protein structures folder** | Another of the seven scores: how alike the two proteins' shapes are. Needs Foldseek installed | Any empty folder. The tool downloads the structures into it |
-| **EMA medicines report** | Whether a drug is approved in the EU. Without it, a drug with no US label is "not resolved", which is not the same as "not approved" | The European Medicines Agency's medicines report, an Excel file |
-| **L1000 cell-line table** and **L1000 gene table** | Lets gene-expression evidence from tumour cell lines be considered for the tissue check | The L1000 dataset's public description files |
+| **Paralog screen** | One of the seven scores for related genes: whether lab screens show the two genes covering for each other. **One is built in**; name your own to use it instead | A published double-knockout screen (Flister 2024, or Dede 2020), as a table |
+| **EMA medicines report** | Whether a drug is approved in the EU. **Downloaded automatically**, so you only need this to work offline or to pin a version | The European Medicines Agency's medicines report, an Excel file |
+| **L1000 cell-line table** and **L1000 gene table** | Lets gene-expression evidence from tumour cell lines be considered for the tissue check. **Both are built into the program**, so you only need these to use a different version | The L1000 dataset's public description files |
 | **Compound measurement file** | Your own measurements, already in the tool's own layout | Written by hand; see below |
 | **A table in your own layout** | Your own measurements, read through a mapping | Your lab's spreadsheet; see below |
 

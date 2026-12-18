@@ -32,11 +32,11 @@ Not on the tool's word. It is a lead that passed four checks. The decision is a 
 **The first run is slow.**
 Expected: several minutes, while it asks each database. The same case again that day takes seconds.
 
-**A run with a literature survey takes very long.**
-Each piece of each paper is one question to the model. Lower **Papers fetched**. Pieces already read are not asked again, so a second run is faster.
+**A run that reads papers takes very long.**
+Each piece of each paper is one question to the model, and the model runs on this computer. Lower **Papers fetched**. Pieces already read are not asked again, so a second run is faster. The very first run also downloads the model, about 17 GB.
 
 **The wizard will not let me continue past Evidence.**
-Something needs an explicit choice. Every optional input must be set one way or the other. If the literature survey is on, a model must be signed in (**Models** screen).
+Something needs an explicit choice. Every optional input must be set one way or the other. Reading papers needs no sign-in: the console always reads with the open model on this computer.
 
 **"A request failed" or a source was unavailable.**
 The tool retries on its own. If it still fails, the run says which request. Run again later; a failed answer is never saved, so the retry asks afresh.
